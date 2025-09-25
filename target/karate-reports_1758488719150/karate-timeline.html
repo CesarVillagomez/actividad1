@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/java\/bookingApiTest\/BookingE2e[1:8]","start":1758479301314,"end":1758479301714,"title":"src\/test\/java\/bookingApiTest\/BookingE2e[1:8] 13:28:21.314-13:28:21.714 Crear, consultar, actualizar y eliminar un booking","className":"failed"},{"id":2,"group":1,"content":"src\/test\/java\/bookingApiTest\/DeleteBooking[1:8]","start":1758479300152,"end":1758479301248,"title":"src\/test\/java\/bookingApiTest\/DeleteBooking[1:8] 13:28:20.152-13:28:21.248 Login y eliminar un booking","className":"failed"},{"id":3,"group":1,"content":"src\/test\/java\/bookingApiTest\/GetBooking[1:3]","start":1758479298476,"end":1758479299209,"title":"src\/test\/java\/bookingApiTest\/GetBooking[1:3] 13:28:18.476-13:28:19.209 obtener todas las reservas validas"},{"id":4,"group":1,"content":"src\/test\/java\/bookingApiTest\/GetBookingById[1:7]","start":1758479299740,"end":1758479300107,"title":"src\/test\/java\/bookingApiTest\/GetBookingById[1:7] 13:28:19.740-13:28:20.107 Obtener booking con id","className":"failed"},{"id":5,"group":1,"content":"src\/test\/java\/bookingApiTest\/PostBooking[1:6]","start":1758479299291,"end":1758479299703,"title":"src\/test\/java\/bookingApiTest\/PostBooking[1:6] 13:28:19.291-13:28:19.703 Crear un booking exitosamente"},{"id":6,"group":1,"content":"src\/test\/java\/bookingApiTest\/PutBooking[1:8]","start":1758479296818,"end":1758479298194,"title":"src\/test\/java\/bookingApiTest\/PutBooking[1:8] 13:28:16.818-13:28:18.194 Actualizar un booking existente con token válido","className":"failed"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>

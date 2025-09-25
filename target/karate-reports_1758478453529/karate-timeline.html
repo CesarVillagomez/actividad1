@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/java\/bookingApiTest\/DeleteBooking[1:8]","start":1758478320210,"end":1758478320956,"title":"src\/test\/java\/bookingApiTest\/DeleteBooking[1:8] 13:12:00.210-13:12:00.956 Login y eliminar un booking","className":"failed"},{"id":2,"group":1,"content":"src\/test\/java\/bookingApiTest\/GetBooking[1:3]","start":1758478318835,"end":1758478319246,"title":"src\/test\/java\/bookingApiTest\/GetBooking[1:3] 13:11:58.835-13:11:59.246 obtener todas las reservas validas"},{"id":3,"group":1,"content":"src\/test\/java\/bookingApiTest\/GetBookingById[1:7]","start":1758478319767,"end":1758478320169,"title":"src\/test\/java\/bookingApiTest\/GetBookingById[1:7] 13:11:59.767-13:12:00.169 Obtener booking con id","className":"failed"},{"id":4,"group":1,"content":"src\/test\/java\/bookingApiTest\/PostBooking[1:6]","start":1758478319303,"end":1758478319718,"title":"src\/test\/java\/bookingApiTest\/PostBooking[1:6] 13:11:59.303-13:11:59.718 Crear un booking exitosamente"},{"id":5,"group":1,"content":"src\/test\/java\/bookingApiTest\/PutBooking[1:9]","start":1758478317108,"end":1758478318532,"title":"src\/test\/java\/bookingApiTest\/PutBooking[1:9] 13:11:57.108-13:11:58.532 Actualizar un booking existente con token válido","className":"failed"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
